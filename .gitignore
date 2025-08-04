@@ -1,0 +1,6 @@
+docs
+node_modules
+demo/node_modules
+dist
+*storybook.log
+storybook-static

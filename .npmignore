@@ -1,0 +1,13 @@
+src/
+public/
+node_modules/
+*.config.*
+vite.config.ts
+tsconfig.json
+.vscode/
+docs
+demo/
+demo/node_modules/
+demo/public/
+demo/.vscode/
+demo/.gitignore   
