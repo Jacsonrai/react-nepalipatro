@@ -1,6 +1,6 @@
 {
   "name": "react-nepalipatro",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "A reusable Nepali (Bikram Sambat) calendar React component.",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
