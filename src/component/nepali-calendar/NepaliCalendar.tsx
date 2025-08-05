@@ -5,7 +5,7 @@ import type { NepaliCalendarProps } from "../../types/NepaliCalendarProps";
 import { adToBs, bsMonths, toNepaliNumber } from "./data";
 import ChevronsLeftIcon from "../icon/leftArrowIcon";
 import ChevronsRightIcon from "../icon/rightArrowIcon";
-
+import styles from "./NepaliCalendar.module.css";
 export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   calendarType = "BS",
   // year,
@@ -14,7 +14,7 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   onDayClick,
   renderDay,
   classNames = {},
-  styles = {},
+  styles: inlineStyles = {},
 }) => {
   const isBS = calendarType === "BS";
   const daysInWeek = isBS
@@ -144,32 +144,26 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
 
   return (
     <div
-      className={` bg-white border w-full flex flex-col ${
-        classNames.root || ""
-      }`}
-      style={styles.root}
+      className={`${styles.root} ${classNames.root || ""}`}
+      style={inlineStyles.root}
     >
       {/* Header with Selectors */}
       <div
-        className={`flex justify-center gap-2 items-center px-2 py-3  ${
-          classNames.header || "bg-gray-50"
-        }`}
-        style={styles.header}
+        className={`${styles.header} ${classNames.header || ""}`}
+        style={inlineStyles.header}
       >
         <button
           onClick={handlePrevious}
-          className={`text-sm px-2 py-1 bg-transparent rounded ${
-            classNames.button || ""
-          }`}
+          className={`${styles.button} ${classNames.button || ""}`}
         >
           <ChevronsLeftIcon />
         </button>
 
         <div className="flex gap-2 items-center">
+          {" "}
+          {/* This can be replaced too if you want, else keep */}
           <select
-            className={`text-sm  rounded px-1 py-0.5 ${
-              classNames.select || ""
-            }`}
+            className={`${styles.select} ${classNames.select || ""}`}
             value={currentMonth}
             onChange={(e) => setCurrentMonth(Number(e.target.value))}
           >
@@ -185,11 +179,8 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
                   </option>
                 ))}
           </select>
-
           <select
-            className={`text-sm  rounded px-1 py-0.5 ${
-              classNames.select || ""
-            }`}
+            className={`${styles.select} ${classNames.select || ""}`}
             value={currentYear}
             onChange={(e) => setCurrentYear(Number(e.target.value))}
           >
@@ -206,38 +197,23 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
 
         <button
           onClick={handleNext}
-          className={`text-sm px-2 py-1 bg-transparent rounded ${
-            classNames.button || ""
-          }`}
+          className={`${styles.button} ${classNames.button || ""}`}
         >
           <ChevronsRightIcon />
         </button>
       </div>
 
       {/* Week Headers */}
-      <div
-        className={`grid grid-cols-7 border-t border-l font-semibold text-gray-700 text-center ${
-          classNames.weekRow || ""
-        }`}
-      >
+      <div className={`${styles.weekRow} ${classNames.weekRow || ""}`}>
         {daysInWeek.map((d) => (
-          <div
-            key={d}
-            className="py-2 text-lg  font-light  border-r border-gray-200"
-          >
+          <div key={d} className={styles.weekCell}>
             {d}
           </div>
         ))}
       </div>
 
       {/* Calendar Grid */}
-      <div
-        className="grid gap-0.5 border-t"
-        style={{
-          gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
-          ...styles.grid,
-        }}
-      >
+      <div className={styles.gridContainer} style={{ ...inlineStyles.grid }}>
         {daysArray.map(({ day, date, isCurrent }, i) => {
           const isToday = date === (isBS ? todayBs : todayAdDate);
           const hasEvent = events.some((e) => {
@@ -272,30 +248,20 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
                 onDayClick?.({ date, event: eventForDate || null });
               }}
               className={`
-                aspect-square border-l border-b
-                text-xs text-center p-0.5 transition
-                flex flex-col items-center justify-center
-                ${
-                  isToday
-                    ? classNames.dayCellToday ||
-                      "bg-sky-950 text-white font-semibold"
-                    : ""
-                }
-                ${
-                  isCurrent
-                    ? classNames.dayCell || "cursor-pointer hover:bg-blue-50"
-                    : "bg-slate-50 text-gray-300 cursor-pointer"
-                }
-              `}
+              ${styles.dayCell}
+              ${isToday ? styles.dayCellToday : ""}
+              ${!isCurrent ? styles.dayCellInactive : ""}
+              ${classNames.dayCell || ""}
+            `}
             >
-              <div className="font-light leading-tight text-[clamp(0.8rem,4vw,1.5rem)]">
+              <div className={styles.dayNumber}>
                 {renderDay ? renderDay(date) : isBS ? toNepaliNumber(day) : day}
               </div>
 
               {isCurrent && hasEvent && (
                 <div
-                  className={`mt-1 w-1.5 h-1.5 rounded-full ${
-                    classNames.dayCellEventDot || "bg-red-500"
+                  className={`${styles.dayCellEventDot} ${
+                    classNames.dayCellEventDot || ""
                   }`}
                 />
               )}

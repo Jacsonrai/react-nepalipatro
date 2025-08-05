@@ -19,10 +19,10 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [/^react/, /^react-dom/],
-      output: {
-        assetFileNames: "index.[ext]", // Ensures CSS gets proper name
-      },
+      // output: {
+      //   assetFileNames: "index.[ext]", // Ensures CSS gets proper name
+      // },
     },
-    cssCodeSplit: true, // Important for CSS extraction
+    cssCodeSplit: false, // Important for CSS extraction
   },
 });
