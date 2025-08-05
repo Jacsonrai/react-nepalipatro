@@ -1,14 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-// import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
+import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
 
 export default defineConfig({
   plugins: [
     react(),
-    // cssInjectedByJsPlugin({
-    //   styleId: "nepali-calendar-styles",
-    //   topExecutionPriority: false,
-    // }),
+    cssInjectedByJsPlugin({
+      styleId: "nepali-calendar-styles",
+      topExecutionPriority: false,
+    }),
   ],
   build: {
     lib: {

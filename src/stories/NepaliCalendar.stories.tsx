@@ -78,6 +78,16 @@ export default meta;
 type Story = StoryObj<typeof NepaliCalendar>;
 
 export const ControlledCalendar: Story = {
+  args: {
+    classNames: {
+      "root": "backgroud:red",
+      "header": "",
+      "dayCell": "",
+      "dayCellToday": "",
+      "dayCellEventDot": ""
+    }
+  },
+
   render: (args) => {
     return (
       <div style={{ height: "600px", maxWidth: "420px", margin: "auto" }}>
@@ -95,5 +105,5 @@ export const ControlledCalendar: Story = {
         />
       </div>
     );
-  },
+  }
 };
