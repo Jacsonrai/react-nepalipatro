@@ -20,6 +20,7 @@ A reusable and customizable Nepali (Bikram Sambat - BS) and English (AD) calenda
 ```bash
 npm install react-nepalipatro
 ```
+
 ```
 import { NepaliCalendar } from "react-nepalipatro";
 
@@ -39,3 +40,12 @@ const MyComponent = () => {
 };
 
 ```
+
+| Prop         | Type                                                               | Default   | Description                                                  |
+| ------------ | ------------------------------------------------------------------ | --------- | ------------------------------------------------------------ |
+| calendarType | "BS" \| "AD"                                                       | "BS"      | Calendar mode, either Bikram Sambat (BS) or AD (Gregorian).  |
+| events       | { id: string \| number; date: string; title: string; }[]           | []        | Array of events with AD date format (YYYY-MM-DD).            |
+| onDayClick   | (day: { bsDate: string; adDate: string; events: Event[] }) => void | undefined | Function called when a day is clicked.                       |
+| renderDay    | (date: string) => React.ReactNode                                  | undefined | Custom renderer for day numbers (icons, badges, etc.).       |
+| classNames   | Partial<CustomClassNames>                                          | {}        | Override CSS class names for root, header, grid, cells, etc. |
+| styles       | Partial<CustomInlineStyles>                                        | {}        | Inline style overrides for root, header, grid, etc.          |
