@@ -6,6 +6,7 @@ import { adToBs, bsMonths, toNepaliNumber } from "./data";
 import ChevronsLeftIcon from "../icon/leftArrowIcon";
 import ChevronsRightIcon from "../icon/rightArrowIcon";
 import styles from "./NepaliCalendar.module.css";
+import { useInjectNepaliFont } from "../../hook/useInjectNepaliFont";
 export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   calendarType = "BS",
   // year,
@@ -16,6 +17,7 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   classNames = {},
   styles: inlineStyles = {},
 }) => {
+  useInjectNepaliFont();
   const isBS = calendarType === "BS";
   const daysInWeek = isBS
     ? ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनिबार"]
