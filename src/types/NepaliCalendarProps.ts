@@ -4,7 +4,8 @@ export interface NepaliCalendarProps {
   month?: number;
   events?: { id: number | string; date: string; title: string }[];
   onDayClick?: (data: {
-    date: string;
+    bsDate: string;
+    adDate: string;
     event: { id: number | string; date: string; title: string } | null;
   }) => void;
   renderDay?: (date: string) => React.ReactNode;

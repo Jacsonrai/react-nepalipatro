@@ -67,6 +67,7 @@
 
 .dayCell:hover {
   background-color: #eff6ff; /* blue-50 */
+  color: #131313;
 }
 
 .dayCellToday {

@@ -7,7 +7,7 @@ import ChevronsLeftIcon from "../icon/leftArrowIcon";
 import ChevronsRightIcon from "../icon/rightArrowIcon";
 import styles from "./NepaliCalendar.module.css";
 import { useInjectNepaliFont } from "../../hook/useInjectNepaliFont";
-import { adToBs } from "../../utlis/NepaliDateConverter";
+import { adToBs, bsToAd } from "../../utlis/NepaliDateConverter";
 import { bsDays, bsMonths, toNepaliNumber } from "./data";
 export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   calendarType = "BS",
@@ -186,6 +186,11 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
           <select
             className={`${styles.select} ${classNames.select || ""}`}
             value={currentYear}
+            style={{
+              fontFamily: "'Noto Sans Devanagari', sans-serif",
+              lineHeight: "1",
+              letterSpacing: "normal",
+            }}
             onChange={(e) => setCurrentYear(Number(e.target.value))}
           >
             {(isBS
@@ -235,21 +240,54 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
             <div
               key={i}
               onClick={() => {
+                // const eventForDate = events.find((e) => {
+                //   const eventDateInBS = isBS
+                //     ? adToBs(e.date, typedBsDates)
+                //     : null;
+                //   const bsFormatted =
+                //     eventDateInBS &&
+                //     `${eventDateInBS.bsYear}-${String(
+                //       eventDateInBS.bsMonth
+                //     ).padStart(2, "0")}-${String(eventDateInBS.bsDay).padStart(
+                //       2,
+                //       "0"
+                //     )}`;
+                //   return isBS ? bsFormatted === date : e.date === date;
+                // });
+                // onDayClick?.({ date, event: eventForDate || null });
+                let bsDateStr = "";
+                let adDateStr = "";
+
+                if (isBS) {
+                  bsDateStr = date; // This is already BS YYYY-MM-DD
+                  const [year, month, day] = date.split("-").map(Number);
+                  const adDateConverted = bsToAd(
+                    year,
+                    month,
+                    day,
+                    typedBsDates
+                  );
+                  adDateStr = adDateConverted || "";
+                } else {
+                  adDateStr = date; // Already AD YYYY-MM-DD
+                  const bsObj = adToBs(date, typedBsDates);
+                  bsDateStr = bsObj
+                    ? `${bsObj.bsYear}-${String(bsObj.bsMonth).padStart(
+                        2,
+                        "0"
+                      )}-${String(bsObj.bsDay).padStart(2, "0")}`
+                    : "";
+                }
+
                 const eventForDate = events.find((e) => {
-                  const eventDateInBS = isBS
-                    ? adToBs(e.date, typedBsDates)
-                    : null;
-                  const bsFormatted =
-                    eventDateInBS &&
-                    `${eventDateInBS.bsYear}-${String(
-                      eventDateInBS.bsMonth
-                    ).padStart(2, "0")}-${String(eventDateInBS.bsDay).padStart(
-                      2,
-                      "0"
-                    )}`;
-                  return isBS ? bsFormatted === date : e.date === date;
+                  return e.date === adDateStr;
                 });
-                onDayClick?.({ date, event: eventForDate || null });
+
+                onDayClick?.({
+                  bsDate: bsDateStr,
+                  adDate: adDateStr,
+                  event: eventForDate || null,
+                });
               }}
               className={`
               ${styles.dayCell}
