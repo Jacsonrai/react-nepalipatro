@@ -3,7 +3,7 @@ import { NepaliCalendar } from "../component/nepali-calendar/NepaliCalendar";
 
 const placeholderEvents = [
   { id: 1, date: "2025-08-04", title: "Placeholder Event AD" },
-  { id: 2, date: "2082-04-20", title: "Placeholder Event BS" },
+  { id: 2, date: "2025-08-04", title: "Placeholder Event BS" },
 ];
 
 const meta: Meta<typeof NepaliCalendar> = {
@@ -16,16 +16,7 @@ const meta: Meta<typeof NepaliCalendar> = {
       options: ["AD", "BS"],
       description: "Choose calendar type",
     },
-    //     year: {
-    //       control: "number",
-    //       description: "Year to display",
-    //       defaultValue: 2080,
-    //     },
-    //     month: {
-    //       control: { type: "range", min: 1, max: 12, step: 1 },
-    //       description: "Month to display",
-    //       defaultValue: 1,
-    //     },
+
     events: {
       control: "object",
       description: "Events to display on calendar",
@@ -80,12 +71,12 @@ type Story = StoryObj<typeof NepaliCalendar>;
 export const ControlledCalendar: Story = {
   args: {
     classNames: {
-      "root": "backgroud:red",
-      "header": "",
-      "dayCell": "",
-      "dayCellToday": "",
-      "dayCellEventDot": ""
-    }
+      root: "",
+      header: "",
+      dayCell: "",
+      dayCellToday: "",
+      dayCellEventDot: "",
+    },
   },
 
   render: (args) => {
@@ -105,5 +96,5 @@ export const ControlledCalendar: Story = {
         />
       </div>
     );
-  }
+  },
 };

@@ -240,26 +240,11 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
             <div
               key={i}
               onClick={() => {
-                // const eventForDate = events.find((e) => {
-                //   const eventDateInBS = isBS
-                //     ? adToBs(e.date, typedBsDates)
-                //     : null;
-                //   const bsFormatted =
-                //     eventDateInBS &&
-                //     `${eventDateInBS.bsYear}-${String(
-                //       eventDateInBS.bsMonth
-                //     ).padStart(2, "0")}-${String(eventDateInBS.bsDay).padStart(
-                //       2,
-                //       "0"
-                //     )}`;
-                //   return isBS ? bsFormatted === date : e.date === date;
-                // });
-                // onDayClick?.({ date, event: eventForDate || null });
                 let bsDateStr = "";
                 let adDateStr = "";
 
                 if (isBS) {
-                  bsDateStr = date; // This is already BS YYYY-MM-DD
+                  bsDateStr = date; // Already BS YYYY-MM-DD
                   const [year, month, day] = date.split("-").map(Number);
                   const adDateConverted = bsToAd(
                     year,
@@ -279,14 +264,28 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
                     : "";
                 }
 
-                const eventForDate = events.find((e) => {
-                  return e.date === adDateStr;
+                const eventsForDate = events.filter((e) => {
+                  // Compare AD
+                  if (e.date === adDateStr) return true;
+
+                  // Compare BS
+                  const eventDateInBS = adToBs(e.date, typedBsDates);
+                  const eventDateBSStr =
+                    eventDateInBS &&
+                    `${eventDateInBS.bsYear}-${String(
+                      eventDateInBS.bsMonth
+                    ).padStart(2, "0")}-${String(eventDateInBS.bsDay).padStart(
+                      2,
+                      "0"
+                    )}`;
+
+                  return eventDateBSStr === bsDateStr;
                 });
 
                 onDayClick?.({
                   bsDate: bsDateStr,
                   adDate: adDateStr,
-                  event: eventForDate || null,
+                  events: eventsForDate, // Array of events (can be empty)
                 });
               }}
               className={`
