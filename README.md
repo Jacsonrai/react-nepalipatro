@@ -49,3 +49,36 @@ const MyComponent = () => {
 | renderDay    | (date: string) => React.ReactNode                                  | undefined | Custom renderer for day numbers (icons, badges, etc.).       |
 | classNames   | Partial<CustomClassNames>                                          | {}        | Override CSS class names for root, header, grid, cells, etc. |
 | styles       | Partial<CustomInlineStyles>                                        | {}        | Inline style overrides for root, header, grid, etc.          |
+
+🎨 Customization
+Uses CSS Modules (scoped styles).
+
+Pass classNames prop to override default structure.
+
+Pass inline styles via styles prop for dynamic theming.
+
+```
+<NepaliCalendar
+  classNames={{ dayCell: "myCustomDayCell", root: "myRootWrapper" }}
+  styles={{ root: { backgroundColor: "#f0f0f0" } }}
+/>
+
+```
+
+📅 Event Dates Format
+All event dates should be in AD (YYYY-MM-DD) format.
+
+The calendar will auto-convert them to BS if the mode is "BS".
+
+🖋 Example Events Data
+
+```
+[
+  { id: 1, date: "2025-08-05", title: "New Year Celebration" },
+  { id: 2, date: "2025-08-06", title: "Another Event" },
+]
+
+```
+
+🏷 License
+MIT License © 2025 jacksonrai
