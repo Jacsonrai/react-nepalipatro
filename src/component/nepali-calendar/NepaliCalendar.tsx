@@ -2,11 +2,13 @@ import { useState } from "react";
 import dayjs from "dayjs";
 import { typedBsDates } from "../../types/bsType";
 import type { NepaliCalendarProps } from "../../types/NepaliCalendarProps";
-import { adToBs, bsMonths, toNepaliNumber } from "./data";
+// import { adToBs, bsDays, bsMonths, toNepaliNumber } from "./data";
 import ChevronsLeftIcon from "../icon/leftArrowIcon";
 import ChevronsRightIcon from "../icon/rightArrowIcon";
 import styles from "./NepaliCalendar.module.css";
 import { useInjectNepaliFont } from "../../hook/useInjectNepaliFont";
+import { adToBs } from "../../utlis/NepaliDateConverter";
+import { bsDays, bsMonths, toNepaliNumber } from "./data";
 export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   calendarType = "BS",
   // year,
@@ -20,7 +22,7 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
   useInjectNepaliFont();
   const isBS = calendarType === "BS";
   const daysInWeek = isBS
-    ? ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनिबार"]
+    ? bsDays
     : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const todayAd = dayjs();
   const todayAdDate = todayAd.format("YYYY-MM-DD");
@@ -256,7 +258,14 @@ export const NepaliCalendar: React.FC<NepaliCalendarProps> = ({
               ${classNames.dayCell || ""}
             `}
             >
-              <div className={styles.dayNumber}>
+              <div
+                className={`${styles.dayNumber}`}
+                style={{
+                  fontFamily: "'Noto Sans Devanagari', sans-serif",
+                  lineHeight: "1",
+                  letterSpacing: "normal",
+                }}
+              >
                 {renderDay ? renderDay(date) : isBS ? toNepaliNumber(day) : day}
               </div>
 
